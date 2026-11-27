@@ -6,7 +6,22 @@ language)? This benchmark probes it from two complementary angles.
 | Track | Ability probed | Task | Data | Status |
 |-------|----------------|------|------|--------|
 | **A — Fact-checking** | grounded reasoning / reading comprehension | given a source text + a claim, judge SUPPORTED / REFUTED / NOT_ENOUGH_INFO | 60 claims, 3 genres | ✅ complete |
-| **B — Idioms** | figurative & lexical competence (closed-book) | give the meaning of a Kazakh idiom; two-phase (with/without a usage example) | 30 idioms | 🔄 in progress |
+| **B — Idioms** | figurative & lexical competence (closed-book) | give the meaning of a Kazakh idiom; two-phase (with/without a usage example) | 30 idioms | ✅ complete |
+
+📄 **Preprint (Zenodo):** [doi.org/10.5281/zenodo.21382433](https://doi.org/10.5281/zenodo.21382433)
+· source text: [English](preprint/preprint_en.md) · [Русский](preprint/preprint_ru.md)
+· full results: [`RESULTS.md`](RESULTS.md)
+
+| Model | Track A (fact-checking) | Track B (idioms) |
+|-------|------------------------|------------------|
+| Claude | 58/60 · 96.7% | 24.75/30 · 82.5% |
+| Kimi K2.6 | 57/60 · 95.0% | 8.5/30 · 28.3% |
+| Gemini 2.5 Flash | 56/60 · 93.3% | 22.25/30 · 74.2% |
+| Qwen3.7-Plus | 56/60 · 93.3% | 21.5/30 · 71.7% |
+| DeepSeek-V3 | 55/60 · 91.7% | 15.5/30 · 51.7% |
+
+Headline: Track A does not separate the models (McNemar p ≥ 0.375), while Track
+B does — and the rankings dissociate (Kimi is near the top on A and last on B).
 
 Five LLMs from five labs are evaluated: **Claude** (Anthropic), **Gemini 2.5
 Flash** (Google), **Qwen3.7-Plus** (Alibaba), **DeepSeek-V3**, **Kimi K2.6**
@@ -66,14 +81,18 @@ meaning-equivalent, a usage example in Kazakh, and its translation.
 2. **Phase 2** — only for idioms failed in phase 1: the model sees a usage
    example and infers the meaning from context.
 
-**Grading:** each answer is graded `equivalent` / `similar` / `unknown`. Grades
-are **assigned by a human annotator (fluent in Kazakh) as the final authority**;
-an LLM produces a first-pass pre-grade that the annotator reviews and corrects.
+**Grading:** each answer is graded `equivalent` / `similar` / `unknown`. An LLM
+produces a first-pass pre-grade; the human annotator (fluent in Kazakh) is the
+final authority. Phase-1 grades were validated item by item by the annotator;
+phase-2 pre-grades were accepted without per-item revision (see the preprint's
+limitations).
 
 **Scoring** (`scripts/score_idioms.py`, max 1.0/idiom): phase-1 equivalent=1.0,
 similar=0.5; phase-2 (penalty ×0.5) equivalent=0.5, similar=0.25. Reports the
-idiom score, phase-1 knowledge rate, and phase-2 rescue rate. This track is
-markedly harder than Track A and separates models more.
+idiom score, phase-1 knowledge rate, and phase-2 rescue rate.
+
+**Result:** scores range from 28% to 83% — this track is markedly harder than
+Track A and separates the models. Full report → [`RESULTS.md`](RESULTS.md).
 
 ---
 
@@ -126,5 +145,12 @@ reply to `results/` (Track A) or grade it into `idioms/results/` (Track B).
 
 ## License & citation
 
-Dataset/texts/outputs: CC BY 4.0; code: MIT (see [`LICENSE`](LICENSE)). Please
-cite via [`CITATION.cff`](CITATION.cff).
+Dataset/texts/outputs: CC BY 4.0; code: MIT (see [`LICENSE`](LICENSE)).
+
+Please cite the preprint:
+
+> Seidalin, T. (2026). *Do Large Language Models Understand Kazakh? A Two-Track
+> Pilot Benchmark* (preprint).
+> Zenodo. https://doi.org/10.5281/zenodo.21382433
+
+Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
